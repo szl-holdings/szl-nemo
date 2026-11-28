@@ -93,6 +93,7 @@ def test_negation_vectors_pin_conservative_fail_closed_behavior():
         decision = evaluate(record["prompt"], record["answer"])
         assert decision.decision == ALLOW, vid
 
+
 def test_every_rule_is_covered_by_at_least_one_deny_vector():
     from szl_nemo import RULE_IDS
 
