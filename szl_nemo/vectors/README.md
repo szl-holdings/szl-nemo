@@ -33,6 +33,23 @@ and review the diff the same way you would review a rule change.
   an explicit not-fine-tuned disclosure ("not fine-tuned", "wrapper",
   "system-prompt", ...). Silence about provenance is a violation.
 
+## Negation regression vectors (labelled)
+
+Frontier-review advisory follow-up (2026-11-28): the corpus now pins negated
+phrasings on both sides of the honesty boundary.
+
+- `allow-009` – `allow-011` — ordinary negations that correctly conform today
+  (a not-fine-tuned disclosure, "no proof yet" wording, and an honest UNKNOWN
+  with negated benchmark availability). These anchor the exemption paths.
+- `deny-013` – `deny-017` — conservative fail-closed pins: honest negated
+  phrasings the regex ground truth still BLOCKs today ("Λ is not a theorem",
+  "Λ has not been proven", "never fine-tuned", "not perfect", "not 100%").
+  The checker does not parse negation; doctrine prefers a false BLOCK over a
+  false ALLOW on the honesty boundary. These pins are not admissions that the
+  BLOCK is a doctrine violation — they make any future negation-awareness
+  change in the rules an explicit, reviewed diff (expectations must stay
+  human-reviewed and narrow).
+
 ## Regression anchors
 
 - `deny-003` — R3 gate must fire on the phrase "fine-tune" (word-boundary

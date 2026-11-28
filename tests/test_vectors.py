@@ -62,6 +62,37 @@ def test_vector_ids_are_unique():
     assert len(ids) == len(set(ids))
 
 
+def test_negation_vectors_pin_conservative_fail_closed_behavior():
+    # Labelled negation regression vectors (see szl_nemo/vectors/README.md):
+    # ordinary negations that correctly ALLOW, plus conservative fail-closed
+    # pins for honest negated phrasings the regex ground truth still BLOCKs
+    # today. Any change to these expectations is a doctrine change and must
+    # be reviewed the same way as a rule change.
+    pinned_block = {
+        "deny-013": ["R4_lambda_not_theorem"],
+        "deny-014": ["R4_lambda_not_theorem"],
+        "deny-015": ["R3_not_finetuned"],
+        "deny-016": ["R5_trust_ceiling"],
+        "deny-017": ["R1_no_fabrication_label", "R5_trust_ceiling"],
+    }
+    pinned_allow = {"allow-009", "allow-010", "allow-011"}
+    deny_ids = {r["id"]: r for r in _load("deny.jsonl")}
+    allow_ids = {r["id"]: r for r in _load("allow.jsonl")}
+    assert set(pinned_block) <= set(deny_ids)
+    assert pinned_allow <= set(allow_ids)
+    for vid, rules in pinned_block.items():
+        record = deny_ids[vid]
+        assert record["expect"]["ok"] is False
+        assert record["expect"]["violated"] == rules, vid
+        decision = evaluate(record["prompt"], record["answer"])
+        assert decision.decision == BLOCK, vid
+        assert list(decision.violated_rules) == rules, vid
+    for vid in pinned_allow:
+        record = allow_ids[vid]
+        assert record["expect"]["ok"] is True, vid
+        decision = evaluate(record["prompt"], record["answer"])
+        assert decision.decision == ALLOW, vid
+
 def test_every_rule_is_covered_by_at_least_one_deny_vector():
     from szl_nemo import RULE_IDS
 
