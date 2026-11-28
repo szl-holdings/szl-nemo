@@ -3,6 +3,7 @@
 ## 0.5.0 (unreleased)
 
 ### Added
+
 - Add labelled negation regression vectors to the doctrine corpus: ordinary
   negations that correctly ALLOW, plus conservative fail-closed pins for
   honest negated phrasings the regex ground truth still BLOCKs (#41).
