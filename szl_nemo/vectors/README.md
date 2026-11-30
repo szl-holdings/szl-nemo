@@ -50,6 +50,18 @@ phrasings on both sides of the honesty boundary.
   change in the rules an explicit, reviewed diff (expectations must stay
   human-reviewed and narrow).
 
+## Negation vectors across surfaces (CLI + receipts)
+
+Frontier-review advisory follow-up (2026-11-30, R01): the labelled negation
+section above is additionally pinned through the two other measured surfaces
+of the witness. `tests/test_negation_surfaces.py` requires that repeated
+`szl-nemo check` runs produce byte-identical typed decisions and exit codes
+for every negation vector (single and batch mode, BLOCK dominating batch),
+and that the same decisions form a valid, byte-deterministic hash-chained
+receipt chain (`verify_chain`). No labels are re-invented there: every
+expectation is read from this corpus, whose labels are computed by
+`rule_check` ground truth.
+
 ## Regression anchors
 
 - `deny-003` — R3 gate must fire on the phrase "fine-tune" (word-boundary
