@@ -7,6 +7,10 @@
 - Add labelled negation regression vectors to the doctrine corpus: ordinary
   negations that correctly ALLOW, plus conservative fail-closed pins for
   honest negated phrasings the regex ground truth still BLOCKs (#41).
+- Extend the labelled negation regression corpus to the CLI and receipt
+  surfaces: repeated CLI runs must produce identical typed decisions and a
+  valid byte-deterministic receipt chain for every negation vector
+  (frontier R01 follow-up, 2026-11-30).
 - Add the unsigned triad interface that binds a proposal, energy evidence, and
   Lambda disposition (#27).
 
