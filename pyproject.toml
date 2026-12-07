@@ -30,7 +30,7 @@ Homepage = "https://github.com/szl-holdings/szl-nemo"
 Source = "https://github.com/szl-holdings/szl-nemo"
 Issues = "https://github.com/szl-holdings/szl-nemo/issues"
 Changelog = "https://github.com/szl-holdings/szl-nemo/releases"
-Hugging Face = "https://huggingface.co/SZLHOLDINGS"
+"Hugging Face" = "https://huggingface.co/SZLHOLDINGS"
 
 
 [tool.setuptools]
