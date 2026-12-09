@@ -1,0 +1,69 @@
+{
+  "schema": "szl.wiring.v1",
+  "repository": "szl-holdings/szl-nemo",
+  "classification": "PARTIAL",
+  "target": "WIRED",
+  "layers": {
+    "python_backend": {
+      "present": true,
+      "addition": "szl_nemo/health.py"
+    },
+    "frontend_adapter": {
+      "present": false,
+      "reason": "model/training package; no UI contract"
+    },
+    "evidence_boundary": {
+      "present": true,
+      "existing": [
+        "TRAINING_RECEIPT.json",
+        "BASE_MODEL_MANIFEST.json",
+        "SZL_ESTATE_MANAGED.json"
+      ]
+    },
+    "ci_operations": {
+      "present": true,
+      "existing": [
+        ".github/workflows/",
+        "tests/"
+      ]
+    }
+  },
+  "quartet": {
+    "python": true,
+    "frontend": false,
+    "lean": false,
+    "rust": false,
+    "coq": false,
+    "rationale": "Model package uses Python and immutable training evidence; native toolchains are not added blindly."
+  },
+  "hf_alignment": {
+    "mapping_status": "EXPLICIT_MAPPING_REQUIRED",
+    "candidate_assets": [
+      "SZLHOLDINGS/nemotron*"
+    ],
+    "immutable_revision_required": true
+  },
+  "leader_study": [
+    {
+      "name": "Hugging Face Transformers",
+      "source": "https://github.com/huggingface/transformers",
+      "adoption": "Study model/runtime contracts."
+    },
+    {
+      "name": "PEFT",
+      "source": "https://github.com/huggingface/peft",
+      "adoption": "Study adapter metadata and reproducibility."
+    },
+    {
+      "name": "NVIDIA NeMo",
+      "source": "https://github.com/NVIDIA/NeMo",
+      "adoption": "Study training evidence boundaries; no training launch in this slice."
+    }
+  ],
+  "acceptance": [
+    "compile health module",
+    "direct health smoke",
+    "git diff --check"
+  ],
+  "rollback": "Delete added health and manifest files from branch."
+}
