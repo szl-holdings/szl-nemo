@@ -22,7 +22,18 @@ and does not republish NVIDIA weights.
 [Product](https://a-11-oy.com) · [Proof](https://a11oy.net) · [GitHub organization](https://github.com/szl-holdings)
 <!-- /szl:header -->
 
+## Scope and data boundary
+
+SZL Nemo is a deterministic doctrine checker and structured inference-envelope witness. Its E1–E10 witness does not store raw prompts, hydrated content, private graph state, or private chain-of-thought. Clinical status and any non-clinical, patient-data, PHI, or synthetic-only restrictions are UNKNOWN.
+
 ## Quickstart
+
+## What this is NOT
+
+- SZL Nemo is not NVIDIA Nemotron, an LLM, a generative model, an Ollama model, or a Triton/CUDA kernel.
+- `ALLOW` means only that the checks for the inspected stage passed; it never grants tool authority by itself.
+- `model.joblib` and its historical scorer generator remain quarantined and are not an approved runtime or publication path.
+- Living Anatomy is an observer, not a decision authority.
 
 ```bash
 pip install szl-nemo
