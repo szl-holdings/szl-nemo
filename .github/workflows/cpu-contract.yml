@@ -134,5 +134,5 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check pytest
+          python -m pip install --disable-pip-version-check "pytest>=9.0.3"
           python -m pytest tests -q --tb=short
