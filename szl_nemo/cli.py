@@ -94,11 +94,11 @@ def _cmd_check(args: argparse.Namespace) -> int:
 def _cmd_envelope_check(args: argparse.Namespace) -> int:
     path = Path(args.path)
     try:
-        envelope = json.loads(path.read_text(encoding="utf-8"))
+        envelope = strict_json_loads(path.read_text(encoding="utf-8"))
         if not isinstance(envelope, dict):
             raise TypeError("top-level JSON value must be an object")
         decision = evaluate_envelope(envelope)
-    except (OSError, json.JSONDecodeError, TypeError, ValueError) as exc:
+    except (OSError, json.JSONDecodeError, TypeError, ValueError, RecursionError) as exc:
         print(f"error: cannot evaluate {path}: {exc}", file=sys.stderr)
         return EXIT_ERROR
     _print_decision(decision, sys.stdout)
@@ -112,7 +112,7 @@ def _cmd_triad_check(args: argparse.Namespace) -> int:
         if not isinstance(document, dict):
             raise TypeError("top-level JSON value must be an object")
         decision = evaluate_triad(document)
-    except (OSError, json.JSONDecodeError, TypeError, ValueError) as exc:
+    except (OSError, json.JSONDecodeError, TypeError, ValueError, RecursionError) as exc:
         print(f"error: cannot evaluate {path}: {exc}", file=sys.stderr)
         return EXIT_ERROR
     sys.stdout.write(decision.body_json + "\n")
